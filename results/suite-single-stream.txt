@@ -1,0 +1,69 @@
+verdicts: 2026-12-09-spark-ds41f-1209-tp4-single-stream (recorded) -> b1, against the run's own repeat (b1 -> b2)
+metric                                 change    ±95%   repeat   floor  margin  verdict
+c1: decode tok/s, paired               +2.67%   2.31%   -0.10%   0.30%   2.32%  better (both candidate boots; window tok/s +1.51% ±3.10%)
+c1: output tok/s                       +1.51%   3.10%   -0.02%       -   3.12%  same
+floors (tp4-ring, single-stream): c1 default 0.35% kept (4 pairs, 0.25%; a lower floor needs 6); same-build pairs of 2026-11-09 to 2026-11-10, sonar_table.FLOORS
+paired rows: margin = ±95% (over requests) and floor in quadrature, where floor is the boot term of the boots averaged, each boot bounded by the recorded A/A bound or its repeat when larger (the grid's geometric mean likewise when it has a recorded floor); other rows: ±95% + |repeat|
+
+rows a step (window means; survival = accepted at k a draft, coverage = verified at k a draft)
+step     arm                                                       tokens requests   rows  yield  wasted  by position (survival/coverage)
+c1       b1                                                2.447     0.98   3.60  0.680    1.15  0:0.680/1.000 1:0.403/0.769 2:0.219/0.467 3:0.120/0.269 4:0.071/0.158 5:0.000/0.000 6:0.000/0.000 7:0.000/0.000 8:0.000/0.000 9:0.000/0.000 10:0.000/0.000 11:0.000/0.000 12:0.000/0.000 13:0.000/0.000 14:0.000/0.000 15:0.000/0.000 16:0.000/0.000 17:0.000/0.000 18:0.000/0.000 19:0.000/0.000 20:0.000/0.000 21:0.000/0.000 22:0.000/0.000 23:0.000/0.000 24:0.000/0.000 25:0.000/0.000 26:0.000/0.000 27:0.000/0.000 28:0.000/0.000 29:0.000/0.000 [cond/yield 0:0.680/0.680 1:0.592/0.524 2:0.544/0.469 3:0.548/0.446 4:0.588/0.447]
+c1       2026-12-09-spark-ds41f-1209-tp4-single-stream (recorded)   2.418     0.98   3.56  0.680    1.14  0:0.679/1.000 1:0.392/0.753 2:0.211/0.458 3:0.114/0.261 4:0.069/0.152 5:0.000/0.000 6:0.000/0.000 7:0.000/0.000 8:0.000/0.000 9:0.000/0.000 10:0.000/0.000 11:0.000/0.000 12:0.000/0.000 13:0.000/0.000 14:0.000/0.000 15:0.000/0.000 16:0.000/0.000 17:0.000/0.000 18:0.000/0.000 19:0.000/0.000 20:0.000/0.000 21:0.000/0.000 22:0.000/0.000 23:0.000/0.000 24:0.000/0.000 25:0.000/0.000 26:0.000/0.000 27:0.000/0.000 28:0.000/0.000 29:0.000/0.000 30:0.000/0.000 [cond/yield 0:0.679/0.679 1:0.577/0.521 2:0.537/0.460 3:0.543/0.438 4:0.600/0.450]
+c1       b2                                                2.449     0.98   3.60  0.680    1.15  0:0.680/1.000 1:0.403/0.769 2:0.219/0.467 3:0.120/0.269 4:0.070/0.157 5:0.000/0.000 6:0.000/0.000 7:0.000/0.000 8:0.000/0.000 9:0.000/0.000 10:0.000/0.000 11:0.000/0.000 12:0.000/0.000 13:0.000/0.000 14:0.000/0.000 15:0.000/0.000 16:0.000/0.000 17:0.000/0.000 18:0.000/0.000 19:0.000/0.000 20:0.000/0.000 21:0.000/0.000 22:0.000/0.000 23:0.000/0.000 24:0.000/0.000 25:0.000/0.000 26:0.000/0.000 27:0.000/0.000 28:0.000/0.000 29:0.000/0.000 [cond/yield 0:0.680/0.680 1:0.593/0.524 2:0.543/0.469 3:0.547/0.446 4:0.588/0.447]
+
+######## 2026-12-09-spark-ds41f-1209-tp4-single-stream (recorded) -> b1
+suite single-stream (7c59b27e8503): c81-tp4 -> b1
+
+== c1
+metric                      c81-tp4  b1   change    ±95%  verdict
+output tok/s                 90.063       91.420   +1.51%   3.10%  same
+decode tok/s, paired         89.899       91.812   +2.72%   2.31%  better
+engine steps/s               37.267       37.383   +0.31%   1.49%  same
+output tokens/step            2.418        2.447   +1.20%   4.42%  same
+accepted/draft                1.465        1.492   +1.86%   6.99%  same
+TTFT p50 s                    0.108        0.106   -1.68%          same (no interval)
+TTFT p99 s                    0.127        0.129   +1.32%          same (no interval)
+TTFT, paired                  0.108        0.107   -1.80%   1.59%  better
+TPOT p50 ms                  11.036       10.869   -1.51%          same (no interval)
+TPOT p99 ms                  13.394       13.448   +0.40%          same (no interval)
+per-user tok/s p50           90.450       91.999   +1.71%          same (no interval)
+paired: 106 requests in both windows, each the same prompt on both builds; 3 streamed in as many chunks on both
+speculative log-tps: total +1.52% (1+tau +1.11%, steps/s +0.31%, reqs/step +0.09%; rows/step +1.15%, row yield +0.05%)
+
+######## 2026-12-09-spark-ds41f-1209-tp4-single-stream (recorded) -> b2
+suite single-stream (7c59b27e8503): c81-tp4 -> b2
+
+== c1
+metric                      c81-tp4  b2   change    ±95%  verdict
+output tok/s                 90.063       91.400   +1.48%   3.06%  same
+decode tok/s, paired         89.899       91.565   +2.61%   1.75%  better
+engine steps/s               37.267       37.350   +0.22%   1.50%  same
+output tokens/step            2.418        2.449   +1.27%   4.39%  same
+accepted/draft                1.465        1.492   +1.83%   7.00%  same
+TTFT p50 s                    0.108        0.106   -2.34%          same (no interval)
+TTFT p99 s                    0.127        0.129   +1.53%          same (no interval)
+TTFT, paired                  0.108        0.106   -1.50%   2.51%  better
+TPOT p50 ms                  11.036       10.842   -1.76%          same (no interval)
+TPOT p99 ms                  13.394       13.470   +0.56%          same (no interval)
+per-user tok/s p50           90.450       91.996   +1.71%          same (no interval)
+paired: 106 requests in both windows, each the same prompt on both builds; 4 streamed in as many chunks on both
+speculative log-tps: total +1.49% (1+tau +1.09%, steps/s +0.22%, reqs/step +0.18%; rows/step +1.22%, row yield +0.05%)
+
+######## b1 -> b2
+suite single-stream (7c59b27e8503): b1 -> b2
+
+== c1
+metric                  b1  b2   change    ±95%  verdict
+output tok/s                 91.420       91.400   -0.02%   3.08%  same
+decode tok/s, paired         91.442       91.541   -0.10%   0.14%  worse
+engine steps/s               37.383       37.350   -0.09%   1.49%  same
+output tokens/step            2.447        2.449   +0.07%   4.48%  same
+accepted/draft                1.492        1.492   -0.03%   7.22%  same
+TTFT p50 s                    0.106        0.106   -0.68%          same (no interval)
+TTFT p99 s                    0.129        0.129   +0.21%          same (no interval)
+TTFT, paired                  0.106        0.106   -0.14%   0.29%  same
+TPOT p50 ms                  10.869       10.842   -0.25%          same (no interval)
+TPOT p99 ms                  13.448       13.470   +0.16%          same (no interval)
+per-user tok/s p50           91.999       91.996   -0.00%          same (no interval)
+paired: 108 requests in both windows, each the same prompt on both builds; 94 streamed in as many chunks on both
+speculative log-tps: total -0.02% (1+tau -0.02%, steps/s -0.09%, reqs/step +0.08%; rows/step +0.07%, row yield +0.00%)
